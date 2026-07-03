@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: spark-logistics-job
+  labels:
+    app: spark-logistics
+spec:
+  template:
+    metadata:
+      name: spark-logistics-job
+      labels:
+        app: spark-logistics
+    spec:
+      containers:
+      - name: spark-analytics-app
+        image: shubham/spark-logistics-app:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+          limits:
+            cpu: "1.5"
+            memory: "2Gi"
+        # The script outputs results to stdout, which can be viewed via kubectl logs
+      restartPolicy: Never
+  backoffLimit: 1

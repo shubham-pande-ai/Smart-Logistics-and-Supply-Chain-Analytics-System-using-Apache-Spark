@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master
+  labels:
+    component: spark-master
+spec:
+  ports:
+  - port: 7077
+    targetPort: 7077
+    name: spark-submit
+  - port: 8080
+    targetPort: 8080
+    name: spark-webui
+  selector:
+    component: spark-master
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master-ui
+  labels:
+    component: spark-master
+spec:
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    component: spark-master
+  type: NodePort

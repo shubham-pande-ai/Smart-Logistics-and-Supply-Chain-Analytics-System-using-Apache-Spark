@@ -1,0 +1,15 @@
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Spark / ETL temporary and output directories
+processed_logistics/
+derby.log
+metastore_db/
+
+# OS metadata
+.DS_Store
+Thumbs.db
